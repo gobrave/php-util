@@ -2,7 +2,7 @@
 
 namespace GoBrave\Util;
 
-class Collection implements \ArrayAccess, \IteratorAggregate
+class Collection implements \ArrayAccess, \IteratorAggregate, \Countable
 {
     private $items;
     private $key;
@@ -75,6 +75,11 @@ class Collection implements \ArrayAccess, \IteratorAggregate
     public function toArray()
     {
         return $this->items;
+    }
+
+    public function count(): int
+    {
+        return count($this->items);
     }
 
     public function length()
